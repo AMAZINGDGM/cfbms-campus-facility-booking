@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/supabase/client';
 import { redirect } from 'next/navigation';
 import Sidebar from './Sidebar';
 import type { Profile } from '@/types';
