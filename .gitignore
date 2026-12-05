@@ -1,0 +1,5 @@
+node_modules not exist .gitignore type nul 
+.env.local
+node_modules git init
+node_modules
+.next
