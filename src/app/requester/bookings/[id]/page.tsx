@@ -116,7 +116,13 @@ export default async function BookingDetailPage(props: PageProps) {
                 <div className="w-2 h-2 rounded-full bg-[#C6A45C] mt-1.5 flex-shrink-0" />
                 <div>
                   <p className="text-sm text-[#202938]">
-                    Status changed {log.old_status ? `from <strong>${log.old_status}</strong> ` : ''}to <strong>{log.new_status}</strong>
+                    Status changed{' '}
+                    {log.old_status ? (
+                      <>
+                        from <strong className="capitalize">{log.old_status}</strong>{' '}
+                      </>
+                    ) : null}
+                    to <strong className="capitalize">{log.new_status}</strong>
                   </p>
                   {log.reason && <p className="text-xs text-gray-500 italic mt-0.5">Reason: {log.reason}</p>}
                   <p className="text-xs text-gray-400 mt-0.5">{fmt(log.created_at)}</p>

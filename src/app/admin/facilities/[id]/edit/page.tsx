@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import DashboardLayout from '@/components/layout/DashboardLayout';
+import { requireAdmin } from '@/lib/auth/guards';
 import { getFacilityById } from '@/lib/facilities/queries';
 import EditFacilityForm from '../EditFacilityForm';
 
@@ -8,6 +9,7 @@ interface PageProps {
 }
 
 export default async function EditFacilityPage(props: PageProps) {
+  await requireAdmin();
   const { id } = await props.params;
 
   let facility;

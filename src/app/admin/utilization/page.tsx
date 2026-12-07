@@ -114,6 +114,10 @@ export default async function AdminUtilizationPage() {
                   ? Math.round((facility.approvedBookings / facility.totalBookings) * 100)
                   : 0;
 
+              const rejectedOrOther = Math.max(
+                0,
+                facility.totalBookings - facility.approvedBookings - facility.pendingBookings
+              );
               const approvedPct =
                 facility.totalBookings > 0
                   ? (facility.approvedBookings / facility.totalBookings) * 100
@@ -162,13 +166,13 @@ export default async function AdminUtilizationPage() {
                       <div
                         style={{ width: `${otherPct}%` }}
                         className="bg-gray-300 h-full"
-                        title="Other / Rejected"
+                        title={`Rejected: ${rejectedOrOther}`}
                       />
                     )}
                   </div>
 
                   {/* Stat numbers */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs">
                     <div>
                       <p className="text-gray-400">Total Bookings</p>
                       <p className="font-semibold text-gray-800 text-sm mt-0.5">
@@ -176,7 +180,7 @@ export default async function AdminUtilizationPage() {
                       </p>
                     </div>
                     <div>
-                      <p className="text-gray-400">Approved Bookings</p>
+                      <p className="text-gray-400">Approved</p>
                       <p className="font-semibold text-green-700 text-sm mt-0.5">
                         {facility.approvedBookings}
                       </p>
@@ -185,6 +189,12 @@ export default async function AdminUtilizationPage() {
                       <p className="text-gray-400">Pending Review</p>
                       <p className="font-semibold text-amber-700 text-sm mt-0.5">
                         {facility.pendingBookings}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-gray-400">Rejected</p>
+                      <p className="font-semibold text-red-600 text-sm mt-0.5">
+                        {rejectedOrOther}
                       </p>
                     </div>
                     <div>

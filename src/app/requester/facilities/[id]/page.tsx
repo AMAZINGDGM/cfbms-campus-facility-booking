@@ -99,13 +99,19 @@ export default async function FacilityDetailPage(props: PageProps) {
         </div>
 
         {/* Book Now CTA */}
-        <div className="flex gap-3">
-          <Link
-            href={`/requester/bookings/new?facility_id=${facility.id}`}
-            className="inline-flex items-center px-6 py-3 bg-[#14233B] text-white text-sm font-medium rounded-lg hover:bg-[#1a2d4d] transition-colors"
-          >
-            Book This Facility
-          </Link>
+        <div className="flex flex-wrap gap-3">
+          {facility.is_active ? (
+            <Link
+              href={`/requester/bookings/new?facilityId=${facility.id}`}
+              className="inline-flex items-center px-6 py-3 bg-[#14233B] text-white text-sm font-medium rounded-lg hover:bg-[#1a2d4d] transition-colors"
+            >
+              Book This Room
+            </Link>
+          ) : (
+            <span className="inline-flex items-center px-6 py-3 bg-gray-200 text-gray-500 text-sm font-medium rounded-lg cursor-not-allowed">
+              Currently Unavailable
+            </span>
+          )}
           <Link
             href="/requester/facilities"
             className="inline-flex items-center px-6 py-3 border-2 border-[#14233B] text-[#14233B] text-sm font-medium rounded-lg hover:bg-[#14233B] hover:text-white transition-colors"

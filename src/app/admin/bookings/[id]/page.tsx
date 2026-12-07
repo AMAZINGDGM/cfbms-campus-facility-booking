@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import DashboardLayout from '@/components/layout/DashboardLayout';
+import { requireAdmin } from '@/lib/auth/guards';
 import { getBookingById, getBookingLogs } from '@/lib/booking/queries';
 import Badge from '@/components/ui/Badge';
 import BookingActions from '../BookingActions';
@@ -15,6 +16,7 @@ interface PageProps {
 }
 
 async function BookingDetailContent({ params }: PageProps) {
+  await requireAdmin();
   const { id } = await params;
 
   let booking;
