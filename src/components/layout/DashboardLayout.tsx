@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { createClient } from '@/lib/supabase/client';
+import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import Sidebar from './Sidebar';
 import type { Profile } from '@/types';
@@ -24,15 +24,15 @@ export default async function DashboardLayout({ children, title }: DashboardLayo
   if (!profile) redirect('/auth/login');
 
   return (
-    <div className="flex min-h-screen bg-[#F4F6FA]">
+    <div className="min-h-screen bg-[#F4F6FA] flex flex-col lg:flex-row">
       <Sidebar profile={profile as Profile} />
       <div className="flex-1 flex flex-col min-w-0">
         {title && (
-          <header className="bg-white border-b border-gray-200 px-8 py-5">
-            <h1 className="text-xl font-semibold text-[#202938]">{title}</h1>
+          <header className="bg-white border-b border-gray-200 px-4 py-4 sm:px-8 sm:py-5">
+            <h1 className="text-lg sm:text-xl font-semibold text-[#202938]">{title}</h1>
           </header>
         )}
-        <main className="flex-1 p-8">
+        <main className="flex-1 p-4 sm:p-8">
           {children}
         </main>
       </div>
