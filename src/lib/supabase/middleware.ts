@@ -33,47 +33,34 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // Public paths that don't require auth
+  const pathname = request.nextUrl.pathname;
   const publicPaths = ['/auth/login', '/auth/register', '/auth/callback'];
-  const isPublicPath = publicPaths.some((path) =>
-    request.nextUrl.pathname.startsWith(path)
-  );
+  const isPublicPath = publicPaths.some((path) => pathname.startsWith(path));
 
-  if (!user && !isPublicPath && request.nextUrl.pathname !== '/') {
+  // Redirect unauthenticated users away from protected routes
+  if (!user && !isPublicPath && pathname !== '/') {
     const url = request.nextUrl.clone();
     url.pathname = '/auth/login';
     return NextResponse.redirect(url);
   }
 
-  if (user && isPublicPath) {
+  // Protect admin routes without triggering cross-route redirect loops
+  if (user && pathname.startsWith('/admin')) {
     const { data: profile } = await supabase
       .from('profiles')
       .select('role')
       .eq('id', user.id)
       .single();
 
-    const url = request.nextUrl.clone();
-    url.pathname = profile?.role === 'administrator' ? '/admin/dashboard' : '/requester/dashboard';
-    return NextResponse.redirect(url);
-  }
-
-  // Protect admin routes
-  if (user && request.nextUrl.pathname.startsWith('/admin')) {
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', user.id)
-      .single();
-
-    if (profile?.role !== 'administrator') {
+    if (profile && profile.role !== 'administrator') {
       const url = request.nextUrl.clone();
       url.pathname = '/requester/dashboard';
       return NextResponse.redirect(url);
     }
   }
 
-  // Redirect root to appropriate dashboard
-  if (user && request.nextUrl.pathname === '/') {
+  // Redirect authenticated root visitors to their role dashboard
+  if (user && pathname === '/') {
     const { data: profile } = await supabase
       .from('profiles')
       .select('role')
@@ -81,7 +68,10 @@ export async function updateSession(request: NextRequest) {
       .single();
 
     const url = request.nextUrl.clone();
-    url.pathname = profile?.role === 'administrator' ? '/admin/dashboard' : '/requester/dashboard';
+    url.pathname =
+      profile?.role === 'administrator'
+        ? '/admin/dashboard'
+        : '/requester/dashboard';
     return NextResponse.redirect(url);
   }
 
